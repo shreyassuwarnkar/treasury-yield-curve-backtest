@@ -53,7 +53,7 @@ def fred(code):
 
 
 def load_curve():
-    curve = pd.concat({name: fred(code) for name, code in SERIES.items()}, axis=1)
+    curve = pd.concat({name: fred(code) for name, code in SERIES.items()}, axis=1, sort=True)
     curve = curve.loc[START:].dropna()          # keep days where every maturity is quoted
     return curve
 
